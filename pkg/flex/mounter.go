@@ -176,7 +176,7 @@ func (m *Mounter) createV3IOFUSEContainer(spec *Spec, targetPath string) error {
 	// Create the new container
 	args := []string{
 		"/fuse/mounter.sh",
-		"-o", "allow_other",
+		"-o", "allow_other", "-d",
 		"--connection_strings", dataUrls,
 		"--mountpoint", "/fuse_mount",
 		"--session_key", spec.GetAccessKey(),
